@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NeuroDx - SBIR Prototype</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <div class="sidebar">
+        <div class="logo">
+            <div class="logo-title">NeuroDx AI</div>
+            <div class="logo-subtitle">DTI-SPM Clinical Portal</div>
+        </div>
+        <ul class="nav-menu">
+            <li class="nav-item active" data-target="dashboard">Patient Roster</li>
+            <li class="nav-item" data-target="upload">Upload DICOM</li>
+            <li class="nav-item" data-target="flow">User Flow</li>
+            <li class="nav-item" data-target="architecture">Backend Architecture</li>
+        </ul>
+        <div class="sidebar-footer">
+            <small>Phase I SBIR Prototype</small>
+        </div>
+    </div>
+
+    <div class="main-content">
+        
+        <div id="dashboard" class="view-section active">
+            <div class="header-flex">
+                <h2>Recent Scans</h2>
+                <button class="btn" onclick="switchView('upload')">+ New Scan</button>
+            </div>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Patient ID (Anonymized)</th>
+                        <th>Upload Date</th>
+                        <th>Modality</th>
+                        <th>Status</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>PT-8842-X</td>
+                        <td>Oct 24, 2024</td>
+                        <td>3T DTI</td>
+                        <td><span class="status-badge status-complete">Complete</span></td>
+                        <td><button class="btn btn-outline" onclick="loadPatientReport('PT-8842-X', this)">View Report</button></td>                    </tr>
+                    <tr>
+                        <td>PT-9011-Y</td>
+                        <td>Oct 24, 2024</td>
+                        <td>3T DTI</td>
+                        <td><span class="status-badge status-processing">Processing (ABCF)</span></td>
+                        <td><button class="btn btn-outline" disabled style="opacity: 0.5;">Pending...</button></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div id="upload" class="view-section">
+            <h2>Upload New DICOM Series</h2>
+            <div class="upload-zone" id="dropZone">
+                <h3 id="uploadText">Drag & Drop DICOM Files Here</h3>
+                <p id="uploadSubtext">or click to browse local files</p>
+            </div>
+            <div class="privacy-note">
+                <strong>HIPAA Compliance Notice:</strong> All protected health information (PHI) is automatically stripped locally before the scan is transmitted to the secure processing environment.
+            </div>
+            <button class="btn btn-large" id="analyzeBtn" style="display:none;" onclick="switchView('results')">Run Activated Brain Cluster Filter (ABCF)</button>
+        </div>
+
+        <div id="results" class="view-section">
+            <div class="header-flex">
+                <h2 id="reportPatientTitle">Diagnostic Report: PT-8842-X</h2>
+                <button class="btn">Download PDF to EHR</button>
+            </div>
+            <div class="alert-banner">
+                RESULT: High Probability of Mild Traumatic Brain Injury (mTBI) detected.
+            </div>
+            <div class="results-grid">
+                <div class="scan-image-mockup">
+                    <div style="text-align: center; padding: 20px;">
+                        <h3>[Visual Z-Map Output]</h3>
+                        <p style="color: #ffcccc; font-size: 0.9rem;">(Red/Yellow clusters indicate statistically significant white matter abnormalities filtering out false positives via Felzenszwalb segmentation)</p>
+                    </div>
+                </div>
+                <div class="metrics-panel">
+                    <h3>Algorithm Metrics</h3>
+                    <hr>
+                    <div class="metric-item">
+                        <div>Algorithm Classification:</div>
+                        <div class="metric-value">Positive (Abnormal)</div>
+                    </div>
+                    <div class="metric-item">
+                        <div>Activated Cluster Volume:</div>
+                        <div class="metric-value">1,402 voxels</div>
+                        <small>Normative Baseline: &lt; 500 voxels</small>
+                    </div>
+                    <div class="metric-item">
+                        <div>Statistical Confidence (AUC):</div>
+                        <div class="metric-value">1.00</div>
+                        <small>Compared against Leave-One-Out (LOO) controls</small>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="flow" class="view-section">
+            <h2>Clinical User Flow</h2>
+            <p>How the patented pipeline integrates into hospital workflows:</p>
+            <div class="flow-container">
+                <div class="flow-step">1. Scan Acquisition<br><small>3T MRI DTI acquired</small></div>
+                <div class="flow-arrow">➔</div>
+                <div class="flow-step">2. Anonymization<br><small>PHI stripped locally</small></div>
+                <div class="flow-arrow">➔</div>
+                <div class="flow-step highlight-step">3. ABCF Processing<br><small>Automated SPM + Filter</small></div>
+                <div class="flow-arrow">➔</div>
+                <div class="flow-step">4. Review<br><small>Clinician receives Z-Map</small></div>
+            </div>
+        </div>
+
+        <div id="architecture" class="view-section">
+            <div class="header-flex">
+                <h2>Patented Processing Architecture</h2>
+                <button class="btn btn-outline">View API Docs</button>
+            </div>
+            <p>The cloud infrastructure executing the automated DTI-SPM and Activated Brain Cluster Filter (ABCF) pipeline.</p>
+            
+            <div class="patent-flowchart">
+                <div class="arch-node">
+                    <div class="node-title">1. Data Ingestion & Preprocessing</div>
+                    <div class="node-details">
+                        <ul>
+                            <li>Receive anonymized 3T DTI DICOMs.</li>
+                            <li>Eddy current correction & skull stripping.</li>
+                            <li>Coregistration to standard MNI space.</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="node-arrow">↓</div>
+
+                <div class="arch-node">
+                    <div class="node-title">2. Statistical Parametric Mapping (SPM) Engine</div>
+                    <div class="node-details">
+                        <ul>
+                            <li>Voxel-wise analysis of Fractional Anisotropy (FA) maps.</li>
+                            <li><strong>Leave-One-Out (LOO)</strong> standard deviation matrix applied.</li>
+                            <li>Generates initial raw Z-score statistical maps.</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="node-arrow">↓</div>
+
+                <div class="arch-node patent-highlight">
+                    <div class="patent-badge">Patented Innovation</div>
+                    <div class="node-title">3. Activated Brain Cluster Filter (ABCF)</div>
+                    <div class="node-details">
+                        <ul>
+                            <li><strong>Felzenszwalb Image Segmentation:</strong> Groups activated voxels into semantic clusters.</li>
+                            <li>Dynamic thresholding based on cluster size and density.</li>
+                            <li>Eliminates non-pathological "noise" (false positives) inherent to standard SPM.</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="node-arrow">↓</div>
+
+                <div class="arch-node">
+                    <div class="node-title">4. Clinical Output Generation</div>
+                    <div class="node-details">
+                        <ul>
+                            <li>Calculates final Total Activated Cluster Volume.</li>
+                            <li>Renders visual overlay (Red/Yellow tracts) on patient's T1 anatomical scan.</li>
+                            <li>Pushes binary diagnostic flag (TBI vs. Normal) and PDF to License Management System.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,188 @@
+:root {
+    --primary-blue: #004b87;
+    --light-blue: #e8f4fd;
+    --dark-gray: #2c3e50;
+    --light-gray: #f8f9fa;
+    --border-color: #e0e0e0;
+    --danger-red: #c0392b;
+    --success-green: #27ae60;
+    --accent-orange: #d35400;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+    margin: 0;
+    display: flex;
+    height: 100vh;
+    background-color: var(--light-gray);
+    color: var(--dark-gray);
+}
+
+/* Sidebar */
+.sidebar {
+    width: 260px;
+    background-color: white;
+    border-right: 1px solid var(--border-color);
+    display: flex;
+    flex-direction: column;
+    box-shadow: 2px 0 5px rgba(0,0,0,0.02);
+}
+
+.logo {
+    padding: 25px 20px;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.logo-title {
+    font-size: 1.6rem;
+    font-weight: 800;
+    color: var(--primary-blue);
+}
+
+.logo-subtitle {
+    font-size: 0.85rem;
+    color: #7f8c8d;
+    margin-top: 5px;
+}
+
+.nav-menu { list-style: none; padding: 0; margin: 0; flex: 1; }
+
+.nav-item {
+    padding: 18px 20px;
+    cursor: pointer;
+    border-bottom: 1px solid #f1f1f1;
+    transition: all 0.2s ease;
+    font-weight: 500;
+}
+
+.nav-item:hover { background-color: var(--light-blue); color: var(--primary-blue); }
+.nav-item.active { background-color: var(--light-blue); color: var(--primary-blue); border-left: 4px solid var(--primary-blue); font-weight: 700; }
+
+.sidebar-footer { padding: 20px; border-top: 1px solid var(--border-color); color: #95a5a6; text-align: center; }
+
+/* Main Content */
+.main-content { flex: 1; padding: 40px 60px; overflow-y: auto; }
+.view-section { display: none; background: white; padding: 40px; border-radius: 10px; box-shadow: 0 4px 15px rgba(0,0,0,0.05); }
+.view-section.active { display: block; animation: fadeIn 0.4s ease; }
+
+@keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+.header-flex { display: flex; justify-content: space-between; align-items: center; border-bottom: 2px solid var(--light-blue); padding-bottom: 15px; margin-bottom: 25px; }
+h2 { margin: 0; color: var(--primary-blue); }
+
+/* Buttons */
+.btn { padding: 10px 20px; border: none; border-radius: 6px; cursor: pointer; background-color: var(--primary-blue); color: white; font-weight: 600; font-size: 0.95rem; transition: background 0.2s; }
+.btn:hover { background-color: #003366; }
+.btn-outline { background-color: transparent; color: var(--primary-blue); border: 2px solid var(--primary-blue); }
+.btn-outline:hover { background-color: var(--primary-blue); color: white; }
+.btn-large { width: 100%; padding: 15px; font-size: 1.1rem; margin-top: 20px; }
+
+/* Tables */
+table { width: 100%; border-collapse: collapse; margin-top: 10px; }
+th, td { padding: 15px; text-align: left; border-bottom: 1px solid var(--border-color); }
+th { background-color: #f8f9fa; font-weight: 600; color: #7f8c8d; text-transform: uppercase; font-size: 0.85rem; }
+.status-badge { padding: 6px 12px; border-radius: 20px; font-size: 0.85rem; font-weight: 700; }
+.status-complete { background-color: #e8f8f5; color: var(--success-green); }
+.status-processing { background-color: #fef9e7; color: #f39c12; }
+
+/* Upload Zone */
+.upload-zone { border: 3px dashed var(--primary-blue); border-radius: 12px; padding: 60px; text-align: center; background-color: var(--light-blue); margin: 30px 0; cursor: pointer; transition: all 0.3s ease; }
+.upload-zone:hover { background-color: #d6eaf8; transform: scale(1.01); }
+.privacy-note { font-size: 0.9rem; color: #7f8c8d; background: #fff3cd; padding: 15px; border-radius: 6px; border-left: 4px solid #ffc107; }
+
+/* Results */
+.alert-banner { background-color: #fadbd8; color: var(--danger-red); padding: 18px; border-radius: 6px; font-weight: bold; font-size: 1.1rem; margin-bottom: 25px; border-left: 6px solid var(--danger-red); }
+.results-grid { display: flex; gap: 40px; }
+.scan-image-mockup { flex: 1.5; background-color: #1a1a1a; height: 350px; border-radius: 10px; display: flex; align-items: center; justify-content: center; color: white; }
+.metrics-panel { flex: 1; background-color: #f8f9fa; padding: 25px; border-radius: 10px; border: 1px solid var(--border-color); }
+.metric-item { margin-bottom: 20px; }
+.metric-value { font-size: 1.8rem; font-weight: 800; color: var(--primary-blue); margin-top: 5px; }
+
+/* Flow & Architecture */
+.flow-container { display: flex; justify-content: space-between; align-items: center; margin-top: 40px; background: #fff; padding: 30px; border-radius: 10px; border: 1px solid var(--border-color); }
+.flow-step { flex: 1; text-align: center; padding: 20px; background: var(--light-gray); border-radius: 8px; font-weight: bold; border: 2px solid transparent; }
+.flow-arrow { font-size: 2rem; color: #bdc3c7; padding: 0 15px; }
+.highlight-step { border-color: var(--primary-blue); background: var(--light-blue); color: var(--primary-blue); box-shadow: 0 4px 10px rgba(0,75,135,0.1); }
+
+.arch-grid { display: flex; gap: 30px; margin-top: 30px; }
+.arch-box { flex: 1; border: 1px solid var(--border-color); padding: 30px; border-radius: 10px; background: #fff; }
+.arch-box h3 { border-bottom: 2px solid var(--light-gray); padding-bottom: 10px; margin-top: 0; }
+.arch-box ul { line-height: 1.8; color: #555; }
+.highlight-box { border: 2px solid var(--primary-blue); background: #fafcff; }
+
+
+/* Patented Architecture Flowchart Styles */
+.patent-flowchart {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-top: 30px;
+    padding: 20px;
+    background: #fdfdfd;
+    border-radius: 10px;
+    border: 1px solid var(--border-color);
+}
+
+.arch-node {
+    width: 80%;
+    background: white;
+    border: 2px solid var(--border-color);
+    border-radius: 8px;
+    padding: 20px;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.02);
+    position: relative;
+    transition: transform 0.2s;
+}
+
+.arch-node:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 12px rgba(0,0,0,0.05);
+}
+
+.node-title {
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: var(--primary-blue);
+    border-bottom: 2px solid var(--light-gray);
+    padding-bottom: 10px;
+    margin-bottom: 10px;
+}
+
+.node-details ul {
+    margin: 0;
+    padding-left: 20px;
+    color: #444;
+    line-height: 1.6;
+}
+
+.node-details li {
+    margin-bottom: 6px;
+}
+
+.node-arrow {
+    font-size: 2rem;
+    color: #bdc3c7;
+    margin: 10px 0;
+    font-weight: bold;
+}
+
+/* Specific styling to highlight the patent */
+.patent-highlight {
+    border-color: var(--primary-blue);
+    background: var(--light-blue);
+    box-shadow: 0 0 15px rgba(0, 75, 135, 0.15);
+}
+
+.patent-badge {
+    position: absolute;
+    top: -12px;
+    right: 20px;
+    background: var(--primary-blue);
+    color: white;
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    font-weight: bold;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
